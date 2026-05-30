@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Zap, ChevronRight } from "lucide-react";
+import { Plus, Zap, ChevronRight, Timer } from "lucide-react";
 import { Stopwatch } from "@/components/chrono/Stopwatch";
 import { AnalyticsPanel } from "@/components/chrono/Analytics";
+import { Achievements } from "@/components/chrono/Achievements";
 import { SettingsPanel } from "@/components/chrono/Sidebar";
 import { Particles } from "@/components/chrono/Particles";
 import {
