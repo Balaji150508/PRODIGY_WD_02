@@ -19,6 +19,9 @@ export interface Session {
   laps: Lap[];
   goalMs?: number;
   goalHit?: boolean;
+  notes?: string;
+  tags?: string[];
+  mode?: "stopwatch" | "pomodoro";
 }
 
 export interface Prefs {

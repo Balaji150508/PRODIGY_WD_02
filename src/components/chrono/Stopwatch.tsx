@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Play, Pause, RotateCcw, Flag, Download, Target, Focus, X } from "lucide-react";
+import { Play, Pause, RotateCcw, Flag, Download, Focus, X, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatTime, type Lap, type Session, exportLapsCSV, downloadCSV } from "@/lib/chrono-store";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,9 @@ import { cn } from "@/lib/utils";
 interface Props {
   sessionName: string;
   goalMinutes?: number;
+  pomodoro?: boolean;
+  notes?: string;
+  tags?: string[];
   onComplete: (session: Omit<Session, "id">) => void;
   focusMode: boolean;
   onToggleFocus: () => void;
@@ -16,6 +19,9 @@ interface Props {
 export function Stopwatch({
   sessionName,
   goalMinutes,
+  pomodoro,
+  notes,
+  tags,
   onComplete,
   focusMode,
   onToggleFocus,
@@ -54,8 +60,13 @@ export function Stopwatch({
       setGoalHit(true);
       onSoundTick?.("goal");
       if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+      if (pomodoro) {
+        // auto-stop on pomodoro completion
+        accRef.current = elapsed;
+        setRunning(false);
+      }
     }
-  }, [elapsed, goalMs, goalHit, onSoundTick]);
+  }, [elapsed, goalMs, goalHit, onSoundTick, pomodoro]);
 
   const handleStart = () => {
     if (!running && elapsed === 0) startedAtRef.current = Date.now();
@@ -96,6 +107,9 @@ export function Stopwatch({
         laps,
         goalMs,
         goalHit,
+        notes,
+        tags,
+        mode: pomodoro ? "pomodoro" : "stopwatch",
       });
     }
     setRunning(false);
@@ -191,8 +205,13 @@ export function Stopwatch({
           </svg>
           <div className="absolute inset-0 grid place-items-center">
             <div className="text-center">
+              {pomodoro && goalMs && (
+                <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1 flex items-center justify-center gap-1">
+                  <Timer className="size-3" /> Pomodoro
+                </div>
+              )}
               <div className="font-mono num-tabular text-5xl md:text-7xl font-bold tracking-tight text-gradient">
-                {formatTime(elapsed)}
+                {formatTime(pomodoro && goalMs ? Math.max(0, goalMs - elapsed) : elapsed)}
               </div>
               {goalMs && (
                 <div className="mt-3 text-xs text-muted-foreground">
