@@ -201,26 +201,70 @@ function Index() {
             )}
 
             {!focusMode && (
-              <div className="glass rounded-2xl p-4 flex flex-wrap items-center gap-3">
-                <label className="text-xs text-muted-foreground uppercase tracking-wider">Name</label>
-                <input
-                  value={active.name}
-                  onChange={(e) => updateTab(active.id, { name: e.target.value })}
-                  className="bg-transparent border-b border-border focus:border-primary outline-none text-sm font-medium flex-1 min-w-32 py-1"
-                />
-                <label className="text-xs text-muted-foreground uppercase tracking-wider">Goal (min)</label>
-                <input
-                  type="number"
-                  min={0}
-                  value={active.goalMinutes ?? ""}
-                  onChange={(e) =>
-                    updateTab(active.id, {
-                      goalMinutes: e.target.value ? Math.max(0, Number(e.target.value)) : undefined,
-                    })
-                  }
-                  className="bg-transparent border-b border-border focus:border-primary outline-none text-sm font-mono w-20 py-1"
-                  placeholder="25"
-                />
+              <div className="glass rounded-2xl p-4 space-y-3">
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="text-xs text-muted-foreground uppercase tracking-wider">Name</label>
+                  <input
+                    value={active.name}
+                    onChange={(e) => updateTab(active.id, { name: e.target.value })}
+                    className="bg-transparent border-b border-border focus:border-primary outline-none text-sm font-medium flex-1 min-w-32 py-1"
+                  />
+                  <label className="text-xs text-muted-foreground uppercase tracking-wider">Goal (min)</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={active.goalMinutes ?? ""}
+                    onChange={(e) =>
+                      updateTab(active.id, {
+                        goalMinutes: e.target.value ? Math.max(0, Number(e.target.value)) : undefined,
+                      })
+                    }
+                    className="bg-transparent border-b border-border focus:border-primary outline-none text-sm font-mono w-20 py-1"
+                    placeholder="25"
+                  />
+                  <button
+                    onClick={() => updateTab(active.id, { pomodoro: !active.pomodoro })}
+                    className={cn(
+                      "flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition",
+                      active.pomodoro ? "bg-brand text-primary-foreground glow" : "glass hover:scale-105"
+                    )}
+                  >
+                    <Timer className="size-3.5" />
+                    Pomodoro {active.pomodoro ? "on" : "off"}
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="text-xs text-muted-foreground uppercase tracking-wider">Tags</label>
+                  <input
+                    value={(active.tags ?? []).join(", ")}
+                    onChange={(e) =>
+                      updateTab(active.id, {
+                        tags: e.target.value.split(",").map((t) => t.trim()).filter(Boolean),
+                      })
+                    }
+                    placeholder="design, deep-work"
+                    className="bg-transparent border-b border-border focus:border-primary outline-none text-sm flex-1 min-w-32 py-1"
+                  />
+                </div>
+                <div className="flex items-start gap-3">
+                  <label className="text-xs text-muted-foreground uppercase tracking-wider pt-2">Notes</label>
+                  <textarea
+                    value={active.notes ?? ""}
+                    onChange={(e) => updateTab(active.id, { notes: e.target.value })}
+                    placeholder="What are you working on?"
+                    rows={2}
+                    className="bg-transparent border border-border focus:border-primary outline-none text-sm flex-1 rounded-lg p-2 resize-none"
+                  />
+                </div>
+                {(active.tags?.length ?? 0) > 0 && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {active.tags!.map((t) => (
+                      <span key={t} className="text-[10px] uppercase tracking-wider glass rounded-full px-2 py-0.5">
+                        #{t}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -228,6 +272,9 @@ function Index() {
               key={active.id}
               sessionName={active.name}
               goalMinutes={active.goalMinutes}
+              pomodoro={active.pomodoro}
+              notes={active.notes}
+              tags={active.tags}
               onComplete={addSession}
               focusMode={focusMode}
               onToggleFocus={() => setFocusMode((f) => !f)}
@@ -235,6 +282,7 @@ function Index() {
             />
 
             {!focusMode && <AnalyticsPanel a={analytics} />}
+            {!focusMode && <Achievements a={analytics} />}
           </div>
 
           {!focusMode && (
