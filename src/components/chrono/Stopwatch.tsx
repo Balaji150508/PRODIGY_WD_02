@@ -60,8 +60,13 @@ export function Stopwatch({
       setGoalHit(true);
       onSoundTick?.("goal");
       if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+      if (pomodoro) {
+        // auto-stop on pomodoro completion
+        accRef.current = elapsed;
+        setRunning(false);
+      }
     }
-  }, [elapsed, goalMs, goalHit, onSoundTick]);
+  }, [elapsed, goalMs, goalHit, onSoundTick, pomodoro]);
 
   const handleStart = () => {
     if (!running && elapsed === 0) startedAtRef.current = Date.now();
