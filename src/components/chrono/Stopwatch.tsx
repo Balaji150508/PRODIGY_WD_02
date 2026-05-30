@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Play, Pause, RotateCcw, Flag, Download, Target, Focus, X } from "lucide-react";
+import { Play, Pause, RotateCcw, Flag, Download, Focus, X, Timer } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatTime, type Lap, type Session, exportLapsCSV, downloadCSV } from "@/lib/chrono-store";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,9 @@ import { cn } from "@/lib/utils";
 interface Props {
   sessionName: string;
   goalMinutes?: number;
+  pomodoro?: boolean;
+  notes?: string;
+  tags?: string[];
   onComplete: (session: Omit<Session, "id">) => void;
   focusMode: boolean;
   onToggleFocus: () => void;
@@ -16,6 +19,9 @@ interface Props {
 export function Stopwatch({
   sessionName,
   goalMinutes,
+  pomodoro,
+  notes,
+  tags,
   onComplete,
   focusMode,
   onToggleFocus,
