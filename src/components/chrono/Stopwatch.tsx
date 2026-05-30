@@ -107,6 +107,9 @@ export function Stopwatch({
         laps,
         goalMs,
         goalHit,
+        notes,
+        tags,
+        mode: pomodoro ? "pomodoro" : "stopwatch",
       });
     }
     setRunning(false);
