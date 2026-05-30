@@ -205,8 +205,13 @@ export function Stopwatch({
           </svg>
           <div className="absolute inset-0 grid place-items-center">
             <div className="text-center">
+              {pomodoro && goalMs && (
+                <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1 flex items-center justify-center gap-1">
+                  <Timer className="size-3" /> Pomodoro
+                </div>
+              )}
               <div className="font-mono num-tabular text-5xl md:text-7xl font-bold tracking-tight text-gradient">
-                {formatTime(elapsed)}
+                {formatTime(pomodoro && goalMs ? Math.max(0, goalMs - elapsed) : elapsed)}
               </div>
               {goalMs && (
                 <div className="mt-3 text-xs text-muted-foreground">
