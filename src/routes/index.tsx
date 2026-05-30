@@ -27,13 +27,16 @@ interface SessionTab {
   id: string;
   name: string;
   goalMinutes?: number;
+  pomodoro?: boolean;
+  notes?: string;
+  tags?: string[];
 }
 
 function Index() {
   const [prefs, setPrefsState] = useState<Prefs>(defaultPrefs);
   const [sessions, setSessionsState] = useState<Session[]>([]);
   const [tabs, setTabs] = useState<SessionTab[]>([
-    { id: crypto.randomUUID(), name: "Deep work", goalMinutes: 25 },
+    { id: crypto.randomUUID(), name: "Deep work", goalMinutes: 25, pomodoro: false, tags: [], notes: "" },
   ]);
   const [activeId, setActiveId] = useState(() => tabs[0].id);
   const [focusMode, setFocusMode] = useState(false);
